@@ -1,0 +1,18 @@
+{
+  "name": "ai-assistant-dashboard",
+  "version": "1.0.0",
+  "description": "Interactive kanban dashboard for projects.yaml",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test __tests__/api.test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "js-yaml": "^4.1.0",
+    "cors": "^2.8.5"
+  }
+}

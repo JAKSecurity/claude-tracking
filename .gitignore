@@ -1,0 +1,23 @@
+# Node
+node_modules/
+package-lock.json
+
+# Data (user-specific)
+data/
+
+# Environment
+.env
+*.env
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]

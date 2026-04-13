@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== TOP BAR ====== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="topbar-title">Project Dashboard</h1>
+
+      <!-- Tier navigation -->
+      <nav class="tier-nav" role="group" aria-label="View tier">
+        <button class="tier-btn" data-tier="strategic">Strategic</button>
+        <button class="tier-btn active" data-tier="projects">Projects</button>
+      </nav>
+
+      <nav class="filter-pills" role="group" aria-label="Domain filter">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="work">Work</button>
+        <button class="pill" data-filter="personal">Personal</button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <label class="toggle-label" for="view-toggle">
+        <span class="toggle-text">Compact</span>
+        <div class="toggle-switch">
+          <input type="checkbox" id="view-toggle" />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </div>
+        <span class="toggle-text">Detailed</span>
+      </label>
+
+      <!-- Group by toggle -->
+      <label class="toggle-label" for="group-toggle">
+        <span class="toggle-text">By Status</span>
+        <div class="toggle-switch">
+          <input type="checkbox" id="group-toggle" />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </div>
+        <span class="toggle-text">By Health</span>
+      </label>
+
+      <button class="btn-add" id="btn-new-project">+ New Project</button>
+    </div>
+  </header>
+
+  <!-- ====== NUDGES BAR ====== -->
+  <div class="nudges-bar" id="nudges-bar" hidden>
+    <div class="nudges-recommendation" id="nudges-recommendation"></div>
+    <div class="nudges-list" id="nudges-list"></div>
+  </div>
+
+  <!-- ====== STRATEGIC VIEW (Tier 1) ====== -->
+  <main class="strategic-view" id="strategic-view" hidden>
+    <div id="telos-goals"></div>
+  </main>
+
+  <!-- ====== PROJECT DETAIL VIEW (Tier 3) ====== -->
+  <div class="detail-view" id="detail-view" hidden>
+    <div class="detail-header">
+      <button class="detail-back" id="detail-back">&larr; Back to Projects</button>
+      <h2 class="detail-title" id="detail-title"></h2>
+    </div>
+    <div class="detail-content" id="detail-content"></div>
+  </div>
+
+  <!-- ====== KANBAN BOARD (Tier 2 — by status) ====== -->
+  <main class="board" id="board-status">
+
+    <div class="column" data-status="idea">
+      <div class="column-header">
+        <span class="column-emoji">💡</span>
+        <span class="column-name">Idea</span>
+        <span class="column-count badge" data-count-for="idea">0</span>
+      </div>
+      <div class="column-cards" data-status="idea"></div>
+    </div>
+
+    <div class="column" data-status="active">
+      <div class="column-header">
+        <span class="column-emoji">🚀</span>
+        <span class="column-name">Active</span>
+        <span class="column-count badge" data-count-for="active">0</span>
+      </div>
+      <div class="column-cards" data-status="active"></div>
+    </div>
+
+    <div class="column" data-status="on-hold">
+      <div class="column-header">
+        <span class="column-emoji">⏸️</span>
+        <span class="column-name">On Hold</span>
+        <span class="column-count badge" data-count-for="on-hold">0</span>
+      </div>
+      <div class="column-cards" data-status="on-hold"></div>
+    </div>
+
+    <div class="column" data-status="blocked">
+      <div class="column-header">
+        <span class="column-emoji">🚧</span>
+        <span class="column-name">Blocked</span>
+        <span class="column-count badge" data-count-for="blocked">0</span>
+      </div>
+      <div class="column-cards" data-status="blocked"></div>
+    </div>
+
+    <div class="column" data-status="done">
+      <div class="column-header">
+        <span class="column-emoji">✅</span>
+        <span class="column-name">Done</span>
+        <span class="column-count badge" data-count-for="done">0</span>
+      </div>
+      <div class="column-cards" data-status="done"></div>
+    </div>
+
+  </main>
+
+  <!-- ====== KANBAN BOARD (Tier 2 — by health) ====== -->
+  <main class="board" id="board-health" hidden>
+
+    <div class="column" data-health="hot">
+      <div class="column-header">
+        <span class="health-dot hot"></span>
+        <span class="column-name">Hot</span>
+        <span class="column-count badge" data-count-for-health="hot">0</span>
+      </div>
+      <div class="column-cards" data-health="hot"></div>
+    </div>
+
+    <div class="column" data-health="warm">
+      <div class="column-header">
+        <span class="health-dot warm"></span>
+        <span class="column-name">Warm</span>
+        <span class="column-count badge" data-count-for-health="warm">0</span>
+      </div>
+      <div class="column-cards" data-health="warm"></div>
+    </div>
+
+    <div class="column" data-health="stale">
+      <div class="column-header">
+        <span class="health-dot stale"></span>
+        <span class="column-name">Stale</span>
+        <span class="column-count badge" data-count-for-health="stale">0</span>
+      </div>
+      <div class="column-cards" data-health="stale"></div>
+    </div>
+
+    <div class="column" data-health="cold">
+      <div class="column-header">
+        <span class="health-dot cold"></span>
+        <span class="column-name">Cold</span>
+        <span class="column-count badge" data-count-for-health="cold">0</span>
+      </div>
+      <div class="column-cards" data-health="cold"></div>
+    </div>
+
+    <div class="column" data-health="blocked">
+      <div class="column-header">
+        <span class="health-dot blocked"></span>
+        <span class="column-name">Blocked</span>
+        <span class="column-count badge" data-count-for-health="blocked">0</span>
+      </div>
+      <div class="column-cards" data-health="blocked"></div>
+    </div>
+
+    <div class="column" data-health="paused">
+      <div class="column-header">
+        <span class="health-dot paused"></span>
+        <span class="column-name">Paused</span>
+        <span class="column-count badge" data-count-for-health="paused">0</span>
+      </div>
+      <div class="column-cards" data-health="paused"></div>
+    </div>
+
+    <div class="column" data-health="complete">
+      <div class="column-header">
+        <span class="health-dot complete"></span>
+        <span class="column-name">Complete</span>
+        <span class="column-count badge" data-count-for-health="complete">0</span>
+      </div>
+      <div class="column-cards" data-health="complete"></div>
+    </div>
+
+  </main>
+
+  <!-- ====== EDIT / NEW MODAL ====== -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Edit Project</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="project-form" class="modal-form" novalidate>
+
+        <!-- Row 1: Name + Slug -->
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="field-name">Name <span class="required">*</span></label>
+            <input type="text" id="field-name" name="name" required placeholder="My Project" />
+          </div>
+          <div class="form-group">
+            <label for="field-slug">Slug <span class="required">*</span></label>
+            <input type="text" id="field-slug" name="slug" required placeholder="my-project" />
+          </div>
+        </div>
+
+        <!-- Row 2: Domain + Status -->
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="field-domain">Domain</label>
+            <select id="field-domain" name="domain">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="field-status">Status</label>
+            <select id="field-status" name="status">
+              <option value="idea">Idea</option>
+              <option value="active">Active</option>
+              <option value="on-hold">On Hold</option>
+              <option value="blocked">Blocked</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 3: Phase (auto-derived, shown as info) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-phase">Phase <span class="hint">(auto-derived from capabilities)</span></label>
+            <input type="text" id="field-phase" name="phase" placeholder="Auto-derived from capabilities" readonly />
+          </div>
+        </div>
+
+        <!-- Row 4: Environment + Last Touched -->
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="field-environment">Environment</label>
+            <select id="field-environment" name="environment">
+              <option value="local">Local</option>
+              <option value="separate">Separate</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="field-last-touched">Last Touched</label>
+            <input type="date" id="field-last-touched" name="last_touched" />
+          </div>
+        </div>
+
+        <!-- Row 5: Path (full width) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-path">Path</label>
+            <input type="text" id="field-path" name="path" placeholder="C:\Projects\my-project" />
+          </div>
+        </div>
+
+        <!-- Row 6: Next Action (full width) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-next-action">Next Action</label>
+            <input type="text" id="field-next-action" name="next_action" placeholder="What's the next concrete step?" />
+          </div>
+        </div>
+
+        <!-- Row 7: Next Action Due + Due Date -->
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="field-next-action-due">Next Action Due</label>
+            <input type="date" id="field-next-action-due" name="next_action_due" />
+          </div>
+          <div class="form-group">
+            <label for="field-due-date">Due Date</label>
+            <input type="date" id="field-due-date" name="due_date" />
+          </div>
+        </div>
+
+        <!-- Row 8: Delegatable -->
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="field-delegatable">Delegatable to Claude?</label>
+            <select id="field-delegatable" name="delegatable">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="field-delegation-notes">Delegation Notes</label>
+            <input type="text" id="field-delegation-notes" name="delegation_notes" placeholder="What can Claude work on?" />
+          </div>
+        </div>
+
+        <!-- Row 9: Tags (full width) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-tags">Tags <span class="hint">(comma-separated)</span></label>
+            <input type="text" id="field-tags" name="tags" placeholder="python, automation, nas" />
+          </div>
+        </div>
+
+        <!-- Row 10: Notes (full width) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-notes">Notes</label>
+            <textarea id="field-notes" name="notes" rows="4" placeholder="Project notes..."></textarea>
+          </div>
+        </div>
+
+        <!-- Modal actions -->
+        <div class="modal-actions">
+          <button type="button" class="btn-delete" id="btn-delete" hidden>Delete</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-cancel" id="btn-cancel">Cancel</button>
+            <button type="submit" class="btn-save" id="btn-save">Save</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

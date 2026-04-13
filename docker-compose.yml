@@ -1,0 +1,75 @@
+# AI Assistant — NAS Docker Services
+# Deploy to Ugreen DXP 6800Pro (U:\ drive)
+#
+# Usage:
+#   docker-compose up -d
+#   docker-compose logs -f
+#
+# Prerequisites:
+#   - Docker + Docker Compose installed on NAS
+#   - .env file with secrets (copy from ../.env.example)
+#   - Data directory mounted from NAS storage
+
+version: "3.8"
+
+services:
+  # Discord bot for #capture channel monitoring and briefing delivery
+  # Watches #capture channel and appends messages to knowledge/inbox.md
+  discord-bot:
+    build: ./discord-bot
+    container_name: ai-assistant-discord
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ${DATA_PATH:-./data}:/app/data
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DATA_PATH=/app/data
+
+  # Data backup: rsync from desktop to NAS on schedule
+  backup:
+    image: instrumentisto/rsync-ssh:latest
+    container_name: ai-assistant-backup
+    restart: unless-stopped
+    volumes:
+      - ${BACKUP_SOURCE:-/mnt/desktop-data}:/source:ro
+      - ${BACKUP_DEST:-./backups}:/dest
+    entrypoint: >
+      sh -c "while true; do
+        echo \"[$(date)] Starting backup...\";
+        rsync -av --delete /source/ /dest/;
+        echo \"[$(date)] Backup complete.\";
+        sleep 86400;
+      done"
+
+  # Project dashboard — interactive kanban board for projects.yaml
+  dashboard:
+    build: ../dashboard
+    container_name: ai-assistant-dashboard
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    volumes:
+      - ${DATA_PATH:-./data}:/app/data
+    environment:
+      - DATA_PATH=/app/data
+
+  # Tailscale sidecar for secure remote access
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: ai-assistant-tailscale
+    restart: unless-stopped
+    hostname: ai-assistant-nas
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - TS_AUTHKEY=${TAILSCALE_AUTHKEY:-}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+
+volumes:
+  tailscale-state:

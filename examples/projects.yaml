@@ -1,0 +1,48 @@
+projects:
+  - name: My Web App
+    slug: my-web-app
+    domain: personal
+    status: active
+    phase: "Building authentication system"
+    health: hot
+    delegatable: true
+    delegation_notes: "Frontend work is delegatable"
+    capabilities:
+      delivered: 3
+      in_progress: 1
+      planned: 2
+      total: 6
+      current_focus: "User authentication"
+    environment: local
+    path: /home/user/projects/my-web-app
+    tracking_file: docs/BACKLOG.md
+    tags:
+      - web
+      - typescript
+    last_touched: "2026-04-12"
+    phase_progress: "5/12 backlog items complete"
+    next_action: "Implement OAuth flow"
+    next_action_due: "2026-04-15"
+    blockers: []
+    notes: >-
+      Full-stack web app with SvelteKit frontend and Python backend.
+      Phase 1 (foundation) complete, Phase 2 (auth) in progress.
+
+  - name: Side Project
+    slug: side-project
+    domain: personal
+    status: idea
+    phase: Not started
+    health: paused
+    delegatable: true
+    capabilities: null
+    environment: local
+    path: null
+    tracking_file: null
+    tags:
+      - learning
+    last_touched: null
+    next_action: "Research feasibility"
+    next_action_due: null
+    blockers: []
+    notes: "Parked idea — revisit when bandwidth allows."
