@@ -75,8 +75,8 @@ For each project with a parsed backlog containing blocked items (status = "Block
 1. Check if the item has `hasTicket: true` (Ticket column = "Y")
 2. If yes, read the ticket file at `{path}/docs/tickets/{id}-*.md`
 3. Search for a line matching `**Blocked by**:` and extract the value
-4. Categorize: if the value starts with "Jeff" (case-insensitive), mark as `jeff_blocked: true`
-5. Store for nudge generation: `{ id, title, blockedBy, jeffBlocked }`
+4. Categorize: if the value starts with the configured user name (case-insensitive), mark as `owner_blocked: true`
+5. Store for nudge generation: `{ id, title, blockedBy, ownerBlocked }`
 
 ### Step 4: Update last_touched from git
 

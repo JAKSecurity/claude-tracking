@@ -34,7 +34,7 @@ For each TELOS goal (G1-G4), evaluate:
 1. **Momentum:** Are linked projects active? What's the health distribution?
 2. **Progress:** What milestones were completed this month? What's still open?
 3. **Relevance:** Does this goal still feel relevant, or has the landscape shifted?
-4. **Recommended actions:** What should Jeff focus on next month for this goal?
+4. **Recommended actions:** What should the user focus on next month for this goal?
 
 ### Step 3: Curate the project list
 
@@ -77,7 +77,7 @@ Format:
 [list projects that are done and could be archived, or "None"]
 
 ### Needs decision
-[list stale/cold active projects that need Jeff's attention]
+[list stale/cold active projects that need the user's attention]
 
 ### New project candidates
 [any emerging work that should be tracked, or "None"]
@@ -85,7 +85,7 @@ Format:
 ### Status change recommendations
 [projects that should move status, or "None"]
 
-## Questions for Jeff
+## Questions for the User
 [2-3 questions that need human judgment -- goal relevance, priority shifts, etc.]
 ```
 

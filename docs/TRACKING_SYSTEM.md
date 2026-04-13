@@ -22,10 +22,10 @@
 
 ## Purpose
 
-Jeff tracks ~18 projects across work, personal, and home-lab domains. The tracking system answers three recurring questions:
+The user tracks ~18 projects across work, personal, and home-lab domains. The tracking system answers three recurring questions:
 
 1. **What should I work on next?** -- Health indicators, nudges, and the daily briefing surface the highest-value action.
-2. **How far along is each project?** -- Capability progress bars and phase labels give a glance-able answer without requiring Jeff to context-switch into each repo.
+2. **How far along is each project?** -- Capability progress bars and phase labels give a glance-able answer without requiring the user to context-switch into each repo.
 3. **Are my projects aligned with my goals?** -- TELOS tags link projects to strategic goals; the Live Pulse shows momentum per goal.
 
 The system is designed for a single practitioner using Claude Code as the execution engine. All automation is file-based -- no external databases, no CI pipelines.
@@ -91,7 +91,7 @@ Nudges are machine-generated recommendations stored in `data/staging/nudges.json
 
 **File:** `{TELOS_PATH}` (outside the AI Assistant repo)
 
-TELOS defines Jeff's goals and missions. The current structure:
+TELOS defines the user's goals and missions. The current structure:
 
 | ID | Goal |
 |----|------|
@@ -277,7 +277,7 @@ Phases are ad-hoc grouping labels -- just a string, not a managed entity. Exampl
 
 When a backlog item needs more than a one-line description, a ticket file is created at `docs/tickets/NNN-kebab-title.md`. The dashboard fetches and displays ticket content when a backlog item with `Ticket: Y` is expanded.
 
-Ticket files may contain a `**Blocked by**:` line that the reconciliation engine parses to categorize blockers (including whether the blocker is Jeff-dependent).
+Ticket files may contain a `**Blocked by**:` line that the reconciliation engine parses to categorize blockers (including whether the blocker is user-dependent).
 
 ---
 
