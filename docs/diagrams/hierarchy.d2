@@ -1,0 +1,145 @@
+# claude-tracking — 4-Tier Tracking Hierarchy
+# Shows how TELOS goals (T1) roll down through Projects, Capabilities, and
+# Work Items, and how each tier aggregates back up.
+
+...@~/.claude/skills/d2-diagram/assets/jak-dark
+
+direction: down
+
+tier1: Tier 1 — Strategic {
+  class: panel
+
+  telos: TELOS.md\nStrategic Goals {
+    class: external
+    icon: https://api.iconify.design/tabler/target.svg
+  }
+
+  g1: G1: Agentic AI in Policy {
+    class: success
+    icon: https://api.iconify.design/tabler/certificate.svg
+  }
+
+  g2: G2: Ship New Bliss {
+    class: success
+    icon: https://api.iconify.design/tabler/rocket.svg
+  }
+
+  g3: G3: Linux/Git Fluency {
+    class: success
+    icon: https://api.iconify.design/tabler/terminal.svg
+  }
+
+  g4: G4: Define What's Next {
+    class: success
+    icon: https://api.iconify.design/tabler/compass.svg
+  }
+
+  telos -> g1
+  telos -> g2
+  telos -> g3
+  telos -> g4
+}
+
+tier2: Tier 2 — Project {
+  class: panel
+
+  projects_yaml: projects.yaml {
+    class: data
+    icon: https://api.iconify.design/tabler/file-code.svg
+  }
+
+  proj_a: Project (active) {
+    class: service
+    icon: https://api.iconify.design/tabler/folder.svg
+  }
+
+  proj_b: Project (on-hold) {
+    class: queue
+    icon: https://api.iconify.design/tabler/folder-pause.svg
+  }
+
+  proj_c: Project (done) {
+    class: auth
+    icon: https://api.iconify.design/tabler/folder-check.svg
+  }
+
+  projects_yaml -> proj_a
+  projects_yaml -> proj_b
+  projects_yaml -> proj_c
+}
+
+tier3: Tier 3 — Capability {
+  class: panel
+
+  backlog_md: BACKLOG.md\nCapabilities Table {
+    class: data
+    icon: https://api.iconify.design/tabler/table.svg
+  }
+
+  cap_delivered: Capability\n(Delivered) {
+    class: success
+    icon: https://api.iconify.design/tabler/circle-check.svg
+  }
+
+  cap_wip: Capability\n(In Progress) {
+    class: agent
+    icon: https://api.iconify.design/tabler/circle-half.svg
+  }
+
+  cap_planned: Capability\n(Planned) {
+    class: compute
+    icon: https://api.iconify.design/tabler/circle-dashed.svg
+  }
+
+  backlog_md -> cap_delivered
+  backlog_md -> cap_wip
+  backlog_md -> cap_planned
+}
+
+tier4: Tier 4 — Work Item {
+  class: panel
+
+  backlog_rows: BACKLOG.md\nActive Table {
+    class: data
+    icon: https://api.iconify.design/tabler/list-details.svg
+  }
+
+  item_open: Work Item\n(Open) {
+    class: service
+    icon: https://api.iconify.design/tabler/circle.svg
+  }
+
+  item_wip: Work Item\n(In Progress) {
+    class: agent
+    icon: https://api.iconify.design/tabler/player-play.svg
+  }
+
+  item_blocked: Work Item\n(Blocked) {
+    class: auth
+    icon: https://api.iconify.design/tabler/ban.svg
+  }
+
+  item_done: Work Item\n(Done) {
+    class: success
+    icon: https://api.iconify.design/tabler/check.svg
+  }
+
+  ticket_md: Ticket .md\ndocs/tickets/ {
+    class: data
+    icon: https://api.iconify.design/tabler/file-text.svg
+  }
+
+  backlog_rows -> item_open
+  backlog_rows -> item_wip
+  backlog_rows -> item_blocked
+  backlog_rows -> item_done
+  item_wip -> ticket_md: detail
+  item_blocked -> ticket_md: blocked_by
+}
+
+# Cross-tier connections — roll-up and drill-down
+tier1.g1 -> tier2.projects_yaml: telos-g1 tag
+tier2.proj_a -> tier3.backlog_md: path +\ntracking_file
+tier3.cap_wip -> tier4.backlog_rows: capability ID\nlinks items
+tier3.cap_delivered <- tier4.item_done: auto-promote\nwhen all done
+tier2.projects_yaml <- tier3.backlog_md: capabilities\nroll-up

@@ -51,6 +51,20 @@ For GitHub sync, set these in environment or `.env`:
 | `GH_PROJECT_ID` | GraphQL project ID |
 | `GH_STATUS_FIELD` | Status field ID |
 
+## System Overview
+
+### Tracking Hierarchy
+
+The four tiers form a strict parent-child tree. TELOS goals sit at the top and tag projects via `telos-g*` labels. Each project row in `projects.yaml` points to a per-project `BACKLOG.md` that owns both the capabilities table (Tier 3) and the active work-item rows (Tier 4). Reconciliation rolls capability status back up; the dashboard enriches project cards live from backlog files.
+
+![4-tier tracking hierarchy diagram](docs/diagrams/hierarchy.svg)
+
+### Runtime Data Flow
+
+The dashboard (Express), reconciliation engine (scheduled Claude Code task), and GitHub sync script are three independent runtime actors that all share the same file-based data layer. The dashboard reads files on demand; the reconciler writes health scores, nudges, and TELOS Live Pulse on a daily cron; the sync script pushes status changes to a GitHub Projects board and reads current board state back.
+
+![Runtime data flow diagram](docs/diagrams/data-flow.svg)
+
 ## Architecture
 
 ```

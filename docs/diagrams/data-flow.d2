@@ -1,0 +1,136 @@
+# claude-tracking — Runtime Data Flow
+# Shows how the dashboard, reconciliation engine, and GitHub sync script
+# interact with shared data files and external services.
+
+...@~/.claude/skills/d2-diagram/assets/jak-dark
+
+direction: right
+
+# ── Data Layer ───────────────────────────────────────────────────
+data_layer: Data Files {
+  class: panel
+
+  projects_yaml: projects.yaml {
+    class: data
+    icon: https://api.iconify.design/tabler/file-code.svg
+  }
+
+  telos_md: TELOS.md {
+    class: data
+    icon: https://api.iconify.design/tabler/target.svg
+  }
+
+  backlog_md: BACKLOG.md\n(per project) {
+    class: data
+    icon: https://api.iconify.design/tabler/table.svg
+  }
+
+  nudges_json: nudges.json\ndata/staging/ {
+    class: data
+    icon: https://api.iconify.design/tabler/bell.svg
+  }
+}
+
+# ── Dashboard ────────────────────────────────────────────────────
+dashboard: Dashboard (Express) {
+  class: panel
+
+  express: server.js\nExpress API {
+    class: service
+    icon: https://api.iconify.design/tabler/server.svg
+  }
+
+  enricher: Live Enrichment\nparseBacklogMarkdown() {
+    class: compute
+    icon: https://api.iconify.design/tabler/cpu.svg
+  }
+
+  frontend: Public UI\nlocalhost:3000 {
+    class: service
+    icon: https://api.iconify.design/tabler/browser.svg
+  }
+
+  express -> enricher: per request
+  enricher -> frontend: enriched project cards
+}
+
+# ── Reconciliation Engine ─────────────────────────────────────────
+reconciler: Reconciliation Engine {
+  class: panel
+
+  claude_agent: Claude Code\nScheduled Task {
+    class: llm
+    icon: https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/anthropic.svg
+  }
+
+  health_scorer: Health Scorer\nlast_touched delta {
+    class: compute
+    icon: https://api.iconify.design/tabler/activity.svg
+  }
+
+  cap_promoter: Capability Promoter\nauto-promote to Delivered {
+    class: agent
+    icon: https://api.iconify.design/tabler/arrow-up-circle.svg
+  }
+
+  nudge_gen: Nudge Generator\nstaleness • blocked • deadlines {
+    class: agent
+    icon: https://api.iconify.design/tabler/bulb.svg
+  }
+
+  pulse_writer: Live Pulse Writer\nTELOS.md updater {
+    class: agent
+    icon: https://api.iconify.design/tabler/chart-line.svg
+  }
+
+  claude_agent -> health_scorer
+  claude_agent -> cap_promoter
+  claude_agent -> nudge_gen
+  claude_agent -> pulse_writer
+}
+
+# ── GitHub Sync ──────────────────────────────────────────────────
+gh_sync: GitHub Sync {
+  class: panel
+
+  sync_script: sync_to_github.py {
+    class: compute
+    icon: https://api.iconify.design/tabler/refresh.svg
+  }
+
+  gh_projects: GitHub Projects\nboard {
+    class: external
+    icon: https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg
+  }
+
+  sync_script -> gh_projects: create / update\nitems via gh CLI
+  gh_projects -> sync_script: current board\nstate
+}
+
+# ── Browser client ───────────────────────────────────────────────
+browser: Browser {
+  class: user
+  icon: https://api.iconify.design/tabler/user.svg
+}
+
+# ── Git repos (project paths) ────────────────────────────────────
+git_repos: Project Repos\n(local git paths) {
+  class: external
+  icon: https://api.iconify.design/tabler/git-branch.svg
+}
+
+# ── Cross-component data flows ───────────────────────────────────
+browser -> dashboard.frontend: HTTP GET /
+
+dashboard.express -> data_layer.projects_yaml: read projects
+dashboard.express -> data_layer.nudges_json: read nudges
+dashboard.express -> data_layer.telos_md: read goals
+dashboard.enricher -> data_layer.backlog_md: read live\ncapabilities
+
+reconciler.health_scorer -> data_layer.projects_yaml: write health\n+ last_touched
+reconciler.cap_promoter -> data_layer.backlog_md: write Delivered\nstatus
+reconciler.nudge_gen -> data_layer.nudges_json: write nudges
+reconciler.pulse_writer -> data_layer.telos_md: write Live Pulse
+reconciler.health_scorer <- git_repos: git log -1\n(last commit date)
+
+gh_sync.sync_script -> data_layer.projects_yaml: read all\nprojects
