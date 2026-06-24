@@ -2,6 +2,8 @@
 
 A 4-tier project tracking system with dashboard, reconciliation engine, and GitHub Projects sync — designed for Claude Code automation.
 
+> Part of a personal Claude Code automation system. The [case study](https://jaksecurity.com/projects/ai-assistant/) shows how this tracking layer's consistency machinery (a pre-commit canonicalization render plus a daily reconciliation engine) fits the whole.
+
 ## The 4 Tiers
 
 | Tier | What | Source of Truth |
